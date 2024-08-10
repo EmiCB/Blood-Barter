@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcbqksaa5iv6"]
+
+[ext_resource type="FontFile" uid="uid://dlnxcl8ul0xab" path="res://fonts/reddit_mono/RedditMono-Bold.ttf" id="1_mm6va"]
+
+[node name="Response" type="Label"]
+theme_override_fonts/font = ExtResource("1_mm6va")
+text = "This is what the game will give back"
+autowrap_mode = 3

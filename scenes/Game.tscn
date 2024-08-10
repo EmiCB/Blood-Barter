@@ -1,0 +1,105 @@
+[gd_scene load_steps=10 format=3 uid="uid://stoxkhonfvnu"]
+
+[ext_resource type="Script" path="res://Game.gd" id="1_jyy1w"]
+[ext_resource type="Script" path="res://CommandProcessor.gd" id="2_qux5a"]
+[ext_resource type="Script" path="res://scenes/LocationManager.gd" id="3_aajq5"]
+[ext_resource type="PackedScene" uid="uid://byyjnqby2n268" path="res://prefabs/Location.tscn" id="3_oq0xa"]
+[ext_resource type="FontFile" uid="uid://dlnxcl8ul0xab" path="res://fonts/reddit_mono/RedditMono-Bold.ttf" id="3_xhkkt"]
+[ext_resource type="Script" path="res://UserInput.gd" id="4_waay6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsr56"]
+bg_color = Color(0.370637, 0.404036, 0.516829, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c516y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7thkj"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jyy1w")
+
+[node name="CommandProcessor" type="Node" parent="."]
+script = ExtResource("2_qux5a")
+
+[node name="LocationManager" type="Node" parent="."]
+script = ExtResource("3_aajq5")
+
+[node name="Market" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 36.0
+offset_top = -809.0
+offset_right = 286.0
+offset_bottom = -609.0
+location_id = "MARKET"
+location_name = "Market"
+location_description = "Bustling stalls line the streets, illuminated by paper lanterns draped above a sea of multi-colored tarps."
+
+[node name="FishStall" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 414.0
+offset_top = -805.0
+offset_right = 664.0
+offset_bottom = -605.0
+location_id = "FISH_STALL"
+location_name = "Fish Stall"
+location_description = "A stall that sells fish."
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qsr56")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GameInfo" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/Rows/GameInfo"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="HistoryRows" type="VBoxContainer" parent="Background/MarginContainer/Rows/GameInfo/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="InputArea" type="PanelContainer" parent="Background/MarginContainer/Rows"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/Rows/InputArea"]
+layout_mode = 2
+
+[node name="Caret" type="Label" parent="Background/MarginContainer/Rows/InputArea/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xhkkt")
+text = " > "
+
+[node name="UserInput" type="LineEdit" parent="Background/MarginContainer/Rows/InputArea/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("3_xhkkt")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c516y")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7thkj")
+max_length = 48
+script = ExtResource("4_waay6")
+
+[connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" to="." method="_on_user_input_text_submitted"]
+[connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" to="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" method="_on_text_submitted"]

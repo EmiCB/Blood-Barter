@@ -1,0 +1,63 @@
+extends Node
+
+
+var current_location = null
+
+
+func initialize(start_location) -> String:
+	return change_location(start_location)
+
+
+func process_command(input: String) -> String:
+	# Parse input
+	var words = input.to_lower().split(" ", false)
+	
+	# Ensure command is not empty
+	if words.is_empty(): return "ERROR: No words were parsed!"
+	
+	var command = words[0]
+	var target = ""
+	
+	if words.size() > 1:
+		target = words[1]
+	
+	match command:
+		"help":
+			return help()
+		"go":
+			return go(target)
+		_:
+			return "Unrecognized command - please try again."
+
+
+func help():
+	return "Actions you can take: go [location]"
+
+
+func go(target: String) -> String:
+	# Reject command if no locations provided
+	if target.is_empty(): 
+		return "You are not sure where you want to go."
+	
+	# TODO: check if player attempting to go to same room
+	
+	# Check if going to a valid locaiton
+	if current_location.exits.keys().has(target):
+		var change_response = change_location(current_location.exits[target])
+		return "\n".join(PackedStringArray([
+			"You go %s." %target.to_upper(),
+			change_response
+		]))
+	else:
+		return "You're not sure how to get to %s." %target.to_upper()
+
+
+func change_location(new_location: Location) -> String:
+	current_location = new_location
+	var exit_string = PackedStringArray(new_location.exits.keys())
+	var messages = "\n".join(PackedStringArray([
+		"You are now at: " + new_location.location_name.to_upper(),
+		 new_location.location_description,
+		"Exits: " + ",".join(exit_string)
+	]))
+	return messages
