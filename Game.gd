@@ -6,7 +6,7 @@ const HistoryEntry = preload("res://prefabs/HistoryEntry.tscn")
 const Response = preload("res://prefabs/Response.tscn")
 
 # Expose custom variables to Inspector
-@export var max_history_entries = 10
+@export var max_history_entries: int = 10
 
 # Safely initialize objects
 @onready var command_processor = $CommandProcessor
