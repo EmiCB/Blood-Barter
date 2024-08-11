@@ -8,9 +8,6 @@ custom_minimum_size = Vector2(250, 200)
 offset_right = 250.0
 offset_bottom = 200.0
 script = ExtResource("1_7e44v")
-location_id = null
-location_name = null
-location_description = null
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
@@ -22,15 +19,18 @@ theme_override_constants/margin_bottom = 5
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="LocationName" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="LocationName" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_nyq21")
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/normal_font = ExtResource("1_nyq21")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
 text = "Room Name"
-horizontal_alignment = 1
+fit_content = true
+scroll_active = false
 
-[node name="LocationDescription" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="LocationDescription" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_nyq21")
+theme_override_fonts/normal_font = ExtResource("1_nyq21")
+bbcode_enabled = true
 text = "This is the description of the room"
-autowrap_mode = 3
+fit_content = true

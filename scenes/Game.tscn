@@ -1,14 +1,16 @@
-[gd_scene load_steps=10 format=3 uid="uid://stoxkhonfvnu"]
+[gd_scene load_steps=12 format=3 uid="uid://stoxkhonfvnu"]
 
 [ext_resource type="Script" path="res://Game.gd" id="1_jyy1w"]
+[ext_resource type="Script" path="res://scenes/Player.gd" id="2_4tese"]
 [ext_resource type="Script" path="res://CommandProcessor.gd" id="2_qux5a"]
 [ext_resource type="Script" path="res://scenes/LocationManager.gd" id="3_aajq5"]
 [ext_resource type="PackedScene" uid="uid://byyjnqby2n268" path="res://prefabs/Location.tscn" id="3_oq0xa"]
 [ext_resource type="FontFile" uid="uid://dlnxcl8ul0xab" path="res://fonts/reddit_mono/RedditMono-Bold.ttf" id="3_xhkkt"]
 [ext_resource type="Script" path="res://UserInput.gd" id="4_waay6"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsr56"]
-bg_color = Color(0.370637, 0.404036, 0.516829, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_abdq6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tyj3e"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c516y"]
 
@@ -22,6 +24,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jyy1w")
+welcome_message = "Type 'help' to see commands."
+content_message = "CONTENT WARNING:
+This game explores mature themes including personal sacrifice and decay. It contains:
+- Surreal descriptions related to body alteration
+- Themes of aging and mortality
+- Symbolic representation of life choices and their consequences
+
+The game involves trading body parts as a core mechanic, which some players may find unsettling. While not graphically violent, the content may be disturbing to sensitive individuals or those uncomfortable with body-related themes.
+
+Player discretion is advised. Recommended for mature audiences."
+
+[node name="Player" type="Node" parent="."]
+script = ExtResource("2_4tese")
 
 [node name="CommandProcessor" type="Node" parent="."]
 script = ExtResource("2_qux5a")
@@ -30,22 +45,24 @@ script = ExtResource("2_qux5a")
 script = ExtResource("3_aajq5")
 
 [node name="Market" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 36.0
-offset_top = -809.0
-offset_right = 286.0
-offset_bottom = -609.0
+offset_left = 210.0
+offset_top = -1379.0
+offset_right = 460.0
+offset_bottom = -959.0
 location_id = "MARKET"
 location_name = "Market"
-location_description = "Bustling stalls line the streets, illuminated by paper lanterns draped above a sea of multi-colored tarps."
+location_description = "Bustling stalls line the streets, illuminated by thin paper lanterns draped above a sea of multi-colored tarps. This market is special. You had to see it for yourself. You notice a swarm of people surrounding a booth with large fish on display. You've heard rumors that some of the stalls at this market are life-changing, but the salmon can't be that good, can it?"
 
 [node name="FishStall" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 414.0
-offset_top = -805.0
-offset_right = 664.0
-offset_bottom = -605.0
+offset_left = 629.0
+offset_top = -1326.0
+offset_right = 879.0
+offset_bottom = -1104.0
 location_id = "FISH"
 location_name = "Fish Stall"
-location_description = "A stall that sells fish."
+location_description = "You approach the fish stall, trying to peer through the dense wall of onlookers. It seems like the workers are putting on a show by tossing one of the larger fish around to each other. ...
+
+There is still much more of market to explore. Across the way you see ... or FOLLOW the crowd."
 
 [node name="Background" type="PanelContainer" parent="."]
 layout_mode = 1
@@ -54,7 +71,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qsr56")
 
 [node name="MarginContainer" type="MarginContainer" parent="Background"]
 layout_mode = 2
@@ -65,11 +81,11 @@ theme_override_constants/margin_bottom = 20
 
 [node name="Rows" type="VBoxContainer" parent="Background/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 20
 
 [node name="GameInfo" type="PanelContainer" parent="Background/MarginContainer/Rows"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_abdq6")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/Rows/GameInfo"]
 layout_mode = 2
@@ -84,6 +100,7 @@ theme_override_constants/separation = 20
 [node name="InputArea" type="PanelContainer" parent="Background/MarginContainer/Rows"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tyj3e")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/Rows/InputArea"]
 layout_mode = 2

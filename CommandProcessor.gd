@@ -1,10 +1,12 @@
 extends Node
 
 
-var current_location = null
+var current_location: Location = null
+var player = null
 
 
-func initialize(start_location) -> String:
+func initialize(start_location: Location, player) -> String:
+	self.player = player
 	return change_location(start_location)
 
 
@@ -24,6 +26,10 @@ func process_command(input: String) -> String:
 	match command:
 		"help":
 			return help()
+		"trade":
+			return trade(target)
+		"reflect":
+			return reflect()
 		"go":
 			return go(target)
 		_:
@@ -31,7 +37,12 @@ func process_command(input: String) -> String:
 
 
 func help():
-	return "Actions you can take: go [location]"
+	return "\n".join(PackedStringArray([
+		"Actions you can take:",
+		" > reflect",
+		" > go [location]",
+		" > trade [item]"
+	]))
 
 
 func go(target: String) -> String:
@@ -47,11 +58,27 @@ func go(target: String) -> String:
 		var chosen_pathway: Pathway = current_location.pathways[target] 
 		var change_response = change_location(chosen_pathway.get_next_location(current_location))
 		return "\n".join(PackedStringArray([
-			"You go %s." %target.to_upper(),
+			#"You go %s." %target.to_upper(),
 			change_response
 		]))
 	else:
 		return "You're not sure how to get to %s." %target.to_upper()
+
+
+func trade(target: String) -> String:
+	# Reject command if no item provided
+	if target.is_empty(): 
+		return "You offer nothing."
+		
+	return "You can't trade that."
+
+
+func reflect() -> String:
+	return "\n".join(PackedStringArray([
+			"You take out your pocket mirror and peer into the smudged surface. It's you.",
+			player.get_body_list(),
+			player.get_inventory_list()
+		]))
 
 
 func change_location(new_location: Location) -> String:

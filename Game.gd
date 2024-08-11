@@ -7,6 +7,8 @@ const Response = preload("res://prefabs/Response.tscn")
 
 # Expose custom variables to Inspector
 @export var max_history_entries: int = 10
+@export_multiline var welcome_message: String = ""
+@export_multiline var content_message: String = ""
 
 # Safely initialize objects
 @onready var command_processor = $CommandProcessor
@@ -14,15 +16,23 @@ const Response = preload("res://prefabs/Response.tscn")
 @onready var scroll_container = $Background/MarginContainer/Rows/GameInfo/ScrollContainer
 @onready var scrollbar = scroll_container.get_v_scroll_bar()
 @onready var location_manager = $LocationManager
+@onready var player = $Player
 
 
 func _ready() -> void:
 	scrollbar.changed.connect(handle_scrollbar_changed)
 	
-	create_response("Welcome. Type 'help' to see commands.")
+	create_response("\n".join(PackedStringArray([
+		content_message,
+		"\n",
+		welcome_message,
+		command_processor.help(),
+		"---"
+	])))
 	
 	# TODO: change this to make it not dependent on child
-	create_response(command_processor.initialize(location_manager.get_child(0)))
+	var start_location = location_manager.get_child(0)
+	create_response(command_processor.initialize(start_location, player))
 
 
 func handle_scrollbar_changed():
@@ -47,7 +57,8 @@ func add_response_to_game(response: Control):
 	# Remove oldest history entry if exceeding the limit
 	if history_rows.get_child_count() > max_history_entries:
 		history_rows.get_child(0).queue_free()
-		
+
+
 func create_response(response_text: String):
 	var response = Response.instantiate()
 	response.text = response_text
