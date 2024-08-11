@@ -56,10 +56,4 @@ func go(target: String) -> String:
 
 func change_location(new_location: Location) -> String:
 	current_location = new_location
-	var pathways_list_string = PackedStringArray(new_location.pathways.keys())
-	var messages = "\n".join(PackedStringArray([
-		"You are now at: " + new_location.location_name.to_upper(),
-		 new_location.location_description,
-		"Exits: " + ",".join(pathways_list_string)
-	]))
-	return messages
+	return new_location.get_full_desription()

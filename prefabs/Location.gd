@@ -35,3 +35,30 @@ func create_pathway_to_location(location_to_connect: Location):
 	# Add pathway to this location and the other
 	pathways[location_to_connect.location_id.to_upper()] = pathway
 	location_to_connect.pathways[location_id.to_upper()] = pathway
+
+
+func get_full_desription() -> String:
+	var full_description = "\n".join(PackedStringArray([
+		get_location_message(),
+		location_description,
+		get_valid_items_message(),
+		get_valid_pathways_message()
+	]))
+	return full_description
+
+
+func get_location_message() -> String:
+	return "You are now at the " + location_name.to_upper()
+
+
+func get_valid_items_message() -> String:
+	if items.is_empty():
+		return "No visible items here."
+		
+	var items_list_string = PackedStringArray(items)
+	return "Visible Items: " + ",".join(items_list_string)
+
+
+func get_valid_pathways_message() -> String:
+	var pathways_list_string = PackedStringArray(pathways.keys())
+	return "Path Options: " + ",".join(pathways_list_string)
