@@ -9,6 +9,7 @@ class_name Location
 @export_multiline var location_description: String = "This is the description of the room.": set = set_location_description
 
 var pathways: Dictionary = {}
+var items: Array = []
 
 
 func set_location_name(new_name: String):
@@ -19,6 +20,10 @@ func set_location_name(new_name: String):
 func set_location_description(new_description: String):
 	$MarginContainer/VBoxContainer/LocationDescription.text = new_description
 	location_description = new_description
+
+
+func add_item_to_location(item: Item):
+	items.append(item)
 
 
 func create_pathway_to_location(location_to_connect: Location):
