@@ -45,7 +45,10 @@ func get_body_list() -> String:
 
 func initialize_body():
 	# Make body parts
+	var hair = Item.new()
+	hair.initialize("Hair", Types.ItemTypes.BODY)
+	add_to_body(hair)
+	
 	var teeth = Item.new()
 	teeth.initialize("Smile", Types.ItemTypes.BODY)
-	
 	add_to_body(teeth)

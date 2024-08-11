@@ -26,15 +26,23 @@ func add_item_to_location(item: Item):
 	items.append(item)
 
 
-func create_pathway_to_location(location_to_connect: Location):
+func create_pathway_to_location(location_to_connect: Location, first_label_override = "", second_label_override = ""):
 	# Create a new connection between rooms
 	var pathway = Pathway.new()
 	pathway.first_location = self
 	pathway.second_location = location_to_connect
 	
+	# Handle name override
+	var first_label: String = location_to_connect.location_id
+	var second_label: String = location_id
+	if (!first_label_override.is_empty()):
+		first_label = first_label_override
+	if (!second_label_override.is_empty()):
+		second_label = second_label_override
+	
 	# Add pathway to this location and the other
-	pathways[location_to_connect.location_id.to_upper()] = pathway
-	location_to_connect.pathways[location_id.to_upper()] = pathway
+	pathways[first_label.to_upper()] = pathway
+	location_to_connect.pathways[second_label.to_upper()] = pathway
 
 
 func get_full_desription() -> String:

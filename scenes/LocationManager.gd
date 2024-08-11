@@ -11,16 +11,16 @@ func _ready() -> void:
 	
 	# Fish Stall
 	$FishStall.create_pathway_to_location($Crowd)
-	$FishStall.create_pathway_to_location($Stalls)
+	$FishStall.create_pathway_to_location($Stalls, "", "leave")
 	
 	# Misc. Stalls
-	
+	$Stalls.create_pathway_to_location($Crowd)
 	
 	# Crowd
-	$Crowd.create_pathway_to_location($Alley)
+	$Crowd.create_pathway_to_location($Alley, "forward")
 	
 	# Alley
-	$Alley.create_pathway_to_location($RingShop)
+	$Alley.create_pathway_to_location($RingShop, "look")
 
 	# Ring Shop
 	var ring = Item.new()
