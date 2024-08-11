@@ -8,7 +8,7 @@ class_name Location
 @export var location_name: String = "Location Name": set = set_location_name
 @export_multiline var location_description: String = "This is the description of the room.": set = set_location_description
 
-var exits: Dictionary = {}
+var pathways: Dictionary = {}
 
 
 func set_location_name(new_name: String):
@@ -21,6 +21,12 @@ func set_location_description(new_description: String):
 	location_description = new_description
 
 
-func connect_exit(exit_name: String, location: Location):
-	exits[exit_name] = location
-	location.exits[location_id] = self 
+func create_pathway_to_location(location_to_connect: Location):
+	# Create a new connection between rooms
+	var pathway = Pathway.new()
+	pathway.first_location = self
+	pathway.second_location = location_to_connect
+	
+	# Add pathway to this location and the other
+	pathways[location_to_connect.location_id.to_upper()] = pathway
+	location_to_connect.pathways[location_id.to_upper()] = pathway

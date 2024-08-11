@@ -1,6 +1,7 @@
 extends Node
 
 
+# TODO: revamp pathway naming
 func _ready() -> void:
 	# Market
-	$Market.connect_exit($FishStall.location_id, $FishStall)
+	$Market.create_pathway_to_location($FishStall)

@@ -42,8 +42,10 @@ func go(target: String) -> String:
 	# TODO: check if player attempting to go to same room
 	
 	# Check if going to a valid locaiton
-	if current_location.exits.keys().has(target):
-		var change_response = change_location(current_location.exits[target])
+	target = target.to_upper()
+	if current_location.pathways.keys().has(target):
+		var chosen_pathway: Pathway = current_location.pathways[target] 
+		var change_response = change_location(chosen_pathway.get_next_location(current_location))
 		return "\n".join(PackedStringArray([
 			"You go %s." %target.to_upper(),
 			change_response
@@ -54,10 +56,10 @@ func go(target: String) -> String:
 
 func change_location(new_location: Location) -> String:
 	current_location = new_location
-	var exit_string = PackedStringArray(new_location.exits.keys())
+	var pathways_list_string = PackedStringArray(new_location.pathways.keys())
 	var messages = "\n".join(PackedStringArray([
 		"You are now at: " + new_location.location_name.to_upper(),
 		 new_location.location_description,
-		"Exits: " + ",".join(exit_string)
+		"Exits: " + ",".join(pathways_list_string)
 	]))
 	return messages
