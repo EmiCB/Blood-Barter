@@ -11,6 +11,10 @@ func _ready() -> void:
 	
 	# Fish Stall
 	$FishStall.create_pathway_to_location($Crowd)
+	$FishStall.create_pathway_to_location($Stalls)
+	
+	# Misc. Stalls
+	
 	
 	# Crowd
 	$Crowd.create_pathway_to_location($Alley)

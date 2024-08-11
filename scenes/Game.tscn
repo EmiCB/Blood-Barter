@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://stoxkhonfvnu"]
+[gd_scene load_steps=13 format=3 uid="uid://stoxkhonfvnu"]
 
 [ext_resource type="Script" path="res://Game.gd" id="1_jyy1w"]
 [ext_resource type="Script" path="res://scenes/Player.gd" id="2_4tese"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byyjnqby2n268" path="res://prefabs/Location.tscn" id="3_oq0xa"]
 [ext_resource type="FontFile" uid="uid://dlnxcl8ul0xab" path="res://fonts/reddit_mono/RedditMono-Bold.ttf" id="3_xhkkt"]
 [ext_resource type="Script" path="res://UserInput.gd" id="4_waay6"]
+[ext_resource type="AudioStream" uid="uid://brwubdvvupxhm" path="res://audio/507457__razorrekker__crowd-ambience.wav" id="8_7dm1q"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_abdq6"]
 
@@ -72,33 +73,43 @@ location_id = "FISH"
 location_name = "Fish Stall"
 location_description = "You approach the fish stall, trying to peer through the dense wall of onlookers. It seems like the workers are putting on a show by tossing one of the larger fish around to each other.
 
-There is a dollar on then ground.
+There is still much more of market to explore. Across the way you see several more stalls that arrear to be selling assortments of crafts, baked goods, and street food. None of those seem particularly interesting to you, but it wouldnt hurt to check them out. You decide you can either look at the [color=yellow]STALLS[/color] or follow the [color=yellow]CROWD[/color]."
 
-There is still much more of market to explore. Across the way you see several more stalls... or [color=yellow]FOLLOW[/color] the crowd."
+[node name="Stalls" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 1096.0
+offset_top = -1575.0
+offset_right = 1496.0
+offset_bottom = -1199.0
+location_id = "STALLS"
+location_name = "Market Stalls"
+location_description = "You wander along the row of stalls, taking in all the wide arrangement of goods you could buy. You cearch in your pockets, but all you can find is a small hand mirror. What kind of person forgets to bring money to a night market? Maybe you can [color=green]reflect[/color] on this.
+[color=gray](Hint: use the 'reflect' command to view your inventory and current status)[/color]
+
+Nothing in these stalls seems to be what you're looking for anyway. Maybe you should just [color=yellow]LEAVE[/color], or maybe you should follow the [color=yellow]CROWD[/color] to see where everyone else is going."
 
 [node name="Crowd" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 1575.0
-offset_top = -1982.0
-offset_right = 1975.0
-offset_bottom = -1782.0
+offset_left = 1579.0
+offset_top = -1694.0
+offset_right = 1979.0
+offset_bottom = -1494.0
 location_id = "CROWD"
 location_name = "Crowd"
 location_description = "Pressing further into the crowd, your vision is obscured by the sheer amount of bodies pushing and [shake rate=5 level=10]jostling[/shake] you. There is only the flickering light of lanterns above you as your guide. You have to move [color=yellow]FORWARD[/color]."
 
 [node name="Alley" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 2039.0
-offset_top = -2019.0
-offset_right = 2439.0
-offset_bottom = -1731.0
+offset_left = 2049.0
+offset_top = -1751.0
+offset_right = 2449.0
+offset_bottom = -1463.0
 location_id = "ALLEY"
 location_name = "Alleyway"
 location_description = "You finally break free of the suffocating presence of the crowd. You find yourself in front of a small alleyway lined with more tents. A quick motion catches your eye, causing you head to swivel to a nearby stall. A figure beckons you: [color=gray]\"Come! Take a look around. Unless you want to get caught up in that crowd again.\"[/color] You shiver from unease, but the shopkeepers warm smile might be enough to convince you to take a [color=yellow]LOOK[/color] before you [color=yellow]LEAVE[/color]. "
 
 [node name="RingShop" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 2524.0
-offset_top = -2122.0
-offset_right = 2924.0
-offset_bottom = -1614.0
+offset_left = 2530.0
+offset_top = -1862.0
+offset_right = 2930.0
+offset_bottom = -1354.0
 location_id = "SHOP"
 location_name = "Mysterious Shop"
 location_description = "You approach the merchant and peer over at the items on the table. A vairety of rings are displayed neatly across the length of the surface. [color=gray]\"Go on, take a look!\"[/color]. The woman behind the counter steps into the light as she approaches you. She's unusually tall, towering over you. Her hair falls forward and it looks almost as if the color is slowly shifting between different shades of yellow. Maybe it's just the lantern light. She reaches out a hand that appears to be encrusted with jewels to gesture at the display [color=gray]\"Any designs catch your eye? My rings are special: [wave amp=10 freq=5]you will certainly find true love if you buy one[/wave]!\"[/color] You know a promise like that is impossible, but glancing at the unusual merchant again makes you start to wonder: could she really do that? You contemplate whether you should buy a [color=maroon]RING[/color] or continue to look around the [color=yellow]ALLEY[/color]. "
@@ -157,6 +168,10 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_c516y")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_7thkj")
 max_length = 48
 script = ExtResource("4_waay6")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_7dm1q")
+autoplay = true
 
 [connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" to="." method="_on_user_input_text_submitted"]
 [connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" to="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" method="_on_text_submitted"]
