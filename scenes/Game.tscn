@@ -24,8 +24,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jyy1w")
-welcome_message = "Type 'help' to see commands."
-content_message = "CONTENT WARNING:
+max_history_entries = 20
+welcome_message = "Ready to play? Type 'start' to begin and 'help' to see the list of availible commands."
+content_message = "[color=maroon]CONTENT WARNING:[/color]
 This game explores mature themes including personal sacrifice and decay. It contains:
 - Surreal descriptions related to body alteration
 - Themes of aging and mortality
@@ -33,7 +34,7 @@ This game explores mature themes including personal sacrifice and decay. It cont
 
 The game involves trading body parts as a core mechanic, which some players may find unsettling. While not graphically violent, the content may be disturbing to sensitive individuals or those uncomfortable with body-related themes.
 
-Player discretion is advised. Recommended for mature audiences."
+Player discretion is advised."
 
 [node name="Player" type="Node" parent="."]
 script = ExtResource("2_4tese")
@@ -44,25 +45,63 @@ script = ExtResource("2_qux5a")
 [node name="LocationManager" type="Node" parent="."]
 script = ExtResource("3_aajq5")
 
+[node name="Start" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 160.0
+offset_top = -2018.0
+offset_right = 560.0
+offset_bottom = -1818.0
+location_id = "START"
+location_name = "Main Menu"
+location_description = "Ready to play? Type 'go market' to begin and 'help' to see the list of availible commands."
+
 [node name="Market" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 210.0
-offset_top = -1379.0
-offset_right = 460.0
-offset_bottom = -959.0
+offset_left = 628.0
+offset_top = -2017.0
+offset_right = 1028.0
+offset_bottom = -1751.0
 location_id = "MARKET"
 location_name = "Market"
-location_description = "Bustling stalls line the streets, illuminated by thin paper lanterns draped above a sea of multi-colored tarps. This market is special. You had to see it for yourself. You notice a swarm of people surrounding a booth with large fish on display. You've heard rumors that some of the stalls at this market are life-changing, but the salmon can't be that good, can it?"
+location_description = "Bustling stalls line the streets, illuminated by thin paper lanterns draped above a sea of multi-colored tarps. There were whispers around town that this market is special. You had to see it for yourself. You notice a swarm of people surrounding a booth with large [color=yellow]FISH[/color] on display. You've heard rumors that some of the stalls are [wave amp=50 freq=2]life-changing[/wave], but the salmon can't be that good, can it?"
 
 [node name="FishStall" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 629.0
-offset_top = -1326.0
-offset_right = 879.0
-offset_bottom = -1104.0
+offset_left = 1092.0
+offset_top = -2015.0
+offset_right = 1492.0
+offset_bottom = -1771.0
 location_id = "FISH"
 location_name = "Fish Stall"
-location_description = "You approach the fish stall, trying to peer through the dense wall of onlookers. It seems like the workers are putting on a show by tossing one of the larger fish around to each other. ...
+location_description = "You approach the fish stall, trying to peer through the dense wall of onlookers. It seems like the workers are putting on a show by tossing one of the larger fish around to each other.
 
-There is still much more of market to explore. Across the way you see ... or FOLLOW the crowd."
+There is a dollar on then ground.
+
+There is still much more of market to explore. Across the way you see several more stalls... or [color=yellow]FOLLOW[/color] the crowd."
+
+[node name="Crowd" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 1575.0
+offset_top = -1982.0
+offset_right = 1975.0
+offset_bottom = -1782.0
+location_id = "CROWD"
+location_name = "Crowd"
+location_description = "Pressing further into the crowd, your vision is obscured by the sheer amount of bodies pushing and [shake rate=5 level=10]jostling[/shake] you. There is only the flickering light of lanterns above you as your guide. You have to move [color=yellow]FORWARD[/color]."
+
+[node name="Alley" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 2039.0
+offset_top = -2019.0
+offset_right = 2439.0
+offset_bottom = -1731.0
+location_id = "ALLEY"
+location_name = "Alleyway"
+location_description = "You finally break free of the suffocating presence of the crowd. You find yourself in front of a small alleyway lined with more tents. A quick motion catches your eye, causing you head to swivel to a nearby stall. A figure beckons you: [color=gray]\"Come! Take a look around. Unless you want to get caught up in that crowd again.\"[/color] You shiver from unease, but the shopkeepers warm smile might be enough to convince you to take a [color=yellow]LOOK[/color] before you [color=yellow]LEAVE[/color]. "
+
+[node name="RingShop" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 2524.0
+offset_top = -2122.0
+offset_right = 2924.0
+offset_bottom = -1614.0
+location_id = "SHOP"
+location_name = "Mysterious Shop"
+location_description = "You approach the merchant and peer over at the items on the table. A vairety of rings are displayed neatly across the length of the surface. [color=gray]\"Go on, take a look!\"[/color]. The woman behind the counter steps into the light as she approaches you. She's unusually tall, towering over you. Her hair falls forward and it looks almost as if the color is slowly shifting between different shades of yellow. Maybe it's just the lantern light. She reaches out a hand that appears to be encrusted with jewels to gesture at the display [color=gray]\"Any designs catch your eye? My rings are special: [wave amp=10 freq=5]you will certainly find true love if you buy one[/wave]!\"[/color] You know a promise like that is impossible, but glancing at the unusual merchant again makes you start to wonder: could she really do that? You contemplate whether you should buy a [color=maroon]RING[/color] or continue to look around the [color=yellow]ALLEY[/color]. "
 
 [node name="Background" type="PanelContainer" parent="."]
 layout_mode = 1

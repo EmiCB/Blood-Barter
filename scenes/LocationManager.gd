@@ -3,9 +3,22 @@ extends Node
 
 # TODO: revamp pathway naming
 func _ready() -> void:
-	# Make items
-	var key = Item.new()
-	key.initialize("Key", Types.ItemTypes.UNDEFINED)
+	# Start / Main Menu
+	$Start.create_pathway_to_location($Market)
 	
 	# Market
 	$Market.create_pathway_to_location($FishStall)
+	
+	# Fish Stall
+	$FishStall.create_pathway_to_location($Crowd)
+	
+	# Crowd
+	$Crowd.create_pathway_to_location($Alley)
+	
+	# Alley
+	$Alley.create_pathway_to_location($RingShop)
+
+	# Ring Shop
+	var ring = Item.new()
+	ring.initialize("Ring", Types.ItemTypes.TRADE)
+	$RingShop.add_item_to_location(ring)

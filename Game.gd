@@ -21,12 +21,10 @@ const Response = preload("res://prefabs/Response.tscn")
 
 func _ready() -> void:
 	scrollbar.changed.connect(handle_scrollbar_changed)
+	player.initialize_body()
 	
 	create_response("\n".join(PackedStringArray([
 		content_message,
-		"\n",
-		welcome_message,
-		command_processor.help(),
 		"---"
 	])))
 	

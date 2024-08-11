@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dlnxcl8ul0xab" path="res://fonts/reddit_mono/RedditMono-Bold.ttf" id="1_nyq21"]
 
 [node name="Location" type="PanelContainer"]
-custom_minimum_size = Vector2(250, 200)
+custom_minimum_size = Vector2(400, 200)
 offset_right = 250.0
 offset_bottom = 200.0
 script = ExtResource("1_7e44v")

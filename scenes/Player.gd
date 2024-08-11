@@ -16,8 +16,12 @@ func remove_item(item: Item):
 func get_inventory_list() -> String:
 	if inventory.is_empty():
 		return "You aren't carrying anything."
+		
+	var item_string = ""
+	for item in inventory:
+		item_string += item.item_name + " "
 	
-	return "You have: " + ",".join(PackedStringArray(inventory))
+	return "You have: " + item_string
 
 
 func add_to_body(item: Item):
@@ -29,7 +33,19 @@ func remove_from_body(item: Item):
 
 
 func get_body_list() -> String:
-	if inventory.is_empty():
-		return "You have nothing left."
+	if body.is_empty():
+		return "[shake rate=5 level=10]You have nothing left.[/shake]"
 	
-	return "Reflection: " + ",".join(PackedStringArray(inventory))
+	var item_string = ""
+	for item in body:
+		item_string += item.item_name + " "
+	
+	return "Reflection: " + item_string
+
+
+func initialize_body():
+	# Make body parts
+	var teeth = Item.new()
+	teeth.initialize("Smile", Types.ItemTypes.BODY)
+	
+	add_to_body(teeth)

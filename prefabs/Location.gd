@@ -41,6 +41,7 @@ func get_full_desription() -> String:
 	var full_description = "\n".join(PackedStringArray([
 		get_location_message(),
 		location_description,
+		"\n",
 		get_valid_items_message(),
 		get_valid_pathways_message()
 	]))
@@ -48,17 +49,20 @@ func get_full_desription() -> String:
 
 
 func get_location_message() -> String:
-	return "You are now at the " + location_name.to_upper()
+	return "[color=aqua]You are now at the " + location_name.to_upper() + "[/color]"
 
 
 func get_valid_items_message() -> String:
 	if items.is_empty():
 		return "No visible items here."
 		
-	var items_list_string = PackedStringArray(items)
-	return "Visible Items: " + ",".join(items_list_string)
+	var items_list_string = ""
+	for item in items:
+		items_list_string += item.item_name + " "
+		
+	return "Visible Items: " + items_list_string
 
 
 func get_valid_pathways_message() -> String:
 	var pathways_list_string = PackedStringArray(pathways.keys())
-	return "Path Options: " + ",".join(pathways_list_string)
+	return "Path Options: " + ", ".join(pathways_list_string)
