@@ -8,8 +8,12 @@ class_name Location
 @export var location_name: String = "Location Name": set = set_location_name
 @export_multiline var location_description: String = "This is the description of the room.": set = set_location_description
 
+@export_multiline var trade_success_message = ""
+@export_multiline var trade_failure_message = ""
+
 var pathways: Dictionary = {}
 var items: Array = []
+var requested_item_name = ""
 
 
 func set_location_name(new_name: String):
@@ -24,6 +28,20 @@ func set_location_description(new_description: String):
 
 func add_item_to_location(item: Item):
 	items.append(item)
+
+
+func remove_item_from_location(item: Item):
+	items.erase(item)
+
+
+func add_trade_to_location(requested_item_name: String):
+	self.requested_item_name = requested_item_name.to_upper()
+
+
+func is_trade_success(offered_item: Item, requested_item: Item) -> bool:
+	if offered_item == requested_item:
+		return true
+	return false
 
 
 func create_pathway_to_location(location_to_connect: Location, first_label_override = "", second_label_override = ""):
@@ -66,11 +84,11 @@ func get_valid_items_message() -> String:
 		
 	var items_list_string = ""
 	for item in items:
-		items_list_string += item.item_name + " "
+		items_list_string += "[color=maroon]" + item.item_name + "[/color]  "
 		
 	return "Visible Items: " + items_list_string
 
 
 func get_valid_pathways_message() -> String:
 	var pathways_list_string = PackedStringArray(pathways.keys())
-	return "Path Options: " + ", ".join(pathways_list_string)
+	return "Path Options: " + "[color=yellow]" + "  ".join(pathways_list_string) + "[/color]"

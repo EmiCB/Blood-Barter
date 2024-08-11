@@ -19,7 +19,7 @@ func get_inventory_list() -> String:
 		
 	var item_string = ""
 	for item in inventory:
-		item_string += item.item_name + " "
+		item_string += item.item_name + "  "
 	
 	return "You have: " + item_string
 
@@ -38,9 +38,9 @@ func get_body_list() -> String:
 	
 	var item_string = ""
 	for item in body:
-		item_string += item.item_name + " "
+		item_string += item.item_name + "  "
 	
-	return "Reflection: " + item_string
+	return "Your reflection shows: " + item_string
 
 
 func initialize_body():

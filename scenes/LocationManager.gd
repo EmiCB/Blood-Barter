@@ -21,8 +21,16 @@ func _ready() -> void:
 	
 	# Alley
 	$Alley.create_pathway_to_location($RingShop, "look")
+	$Alley.create_pathway_to_location($SatchelShop)
 
 	# Ring Shop
 	var ring = Item.new()
 	ring.initialize("Ring", Types.ItemTypes.TRADE)
 	$RingShop.add_item_to_location(ring)
+	$RingShop.add_trade_to_location("Hair")
+	
+	# Satchel Shop
+	var briefcase = Item.new()
+	briefcase.initialize("Briefcase", Types.ItemTypes.TRADE)
+	$SatchelShop.add_item_to_location(briefcase)
+	$SatchelShop.add_trade_to_location("Smile")

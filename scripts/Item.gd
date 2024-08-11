@@ -7,5 +7,5 @@ class_name Item
 
 
 func initialize(item_name: String, item_type: int):
-	self.item_name = item_name
+	self.item_name = item_name.to_upper()
 	self.item_type = item_type

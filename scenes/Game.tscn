@@ -54,6 +54,8 @@ offset_bottom = -1818.0
 location_id = "START"
 location_name = "Main Menu"
 location_description = "Ready to play? Type 'go market' to begin and 'help' to see the list of availible commands."
+trade_success_message = null
+trade_failure_message = null
 
 [node name="Market" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 628.0
@@ -63,6 +65,8 @@ offset_bottom = -1751.0
 location_id = "MARKET"
 location_name = "Market"
 location_description = "Bustling stalls line the streets, illuminated by thin paper lanterns draped above a sea of multi-colored tarps. There were whispers around town that this market is special. You had to see it for yourself. You notice a swarm of people surrounding a booth with large [color=yellow]FISH[/color] on display. You've heard rumors that some of the stalls are [wave amp=30 freq=-5]life-changing[/wave], but the salmon can't be that good, can it?"
+trade_success_message = null
+trade_failure_message = null
 
 [node name="FishStall" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 1092.0
@@ -74,6 +78,8 @@ location_name = "Fish Stall"
 location_description = "You approach the fish stall, trying to peer through the dense wall of onlookers. It seems like the workers are putting on a show by tossing one of the larger fish around to each other.
 
 There is still much more of market to explore. Across the way you see several more stalls that appear to be selling assortments of crafts, baked goods, and street food. None of those seem particularly interesting to you, but it wouldnt hurt to check them out. You decide you can either look at the [color=yellow]STALLS[/color] or follow the [color=yellow]CROWD[/color]."
+trade_success_message = null
+trade_failure_message = null
 
 [node name="Stalls" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 1096.0
@@ -86,6 +92,8 @@ location_description = "You wander along the row of stalls, taking in all the wi
 [color=gray](Hint: use the 'reflect' command to view your inventory and current status)[/color]
 
 Nothing in these stalls seems to be what you're looking for anyway. Maybe you should just [color=yellow]LEAVE[/color], or maybe you should follow the [color=yellow]CROWD[/color] to see where everyone else is going."
+trade_success_message = null
+trade_failure_message = null
 
 [node name="Crowd" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 1579.0
@@ -95,6 +103,8 @@ offset_bottom = -1494.0
 location_id = "CROWD"
 location_name = "Crowd"
 location_description = "Pressing further into the crowd, your vision is obscured by the sheer amount of bodies pushing and [shake rate=5 level=10]jostling[/shake] you. There is only the flickering light of lanterns above you as your guide. You have to move [color=yellow]FORWARD[/color]."
+trade_success_message = null
+trade_failure_message = null
 
 [node name="Alley" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 2049.0
@@ -104,24 +114,43 @@ offset_bottom = -1463.0
 location_id = "ALLEY"
 location_name = "Alleyway"
 location_description = "You finally break free of the suffocating presence of the crowd. You find yourself in front of a small alleyway lined with more tents. A quick motion catches your eye, causing you head to swivel to a nearby stall. A figure beckons you: [color=gray]\"Come! Take a look around. Unless you want to get caught up in that crowd again.\"[/color] You shiver from unease, but the shopkeepers warm smile might be enough to convince you to take a [color=yellow]LOOK[/color]... or you could just to to slip back into the [color=yellow]CROWD[/color]. "
+trade_success_message = null
+trade_failure_message = null
 
 [node name="RingShop" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 2519.0
 offset_top = -2292.0
 offset_right = 2919.0
 offset_bottom = -1784.0
-location_id = "SHOP"
+location_id = "RING_STALL"
 location_name = "Ring Shop"
 location_description = "You approach the merchant and peer over at the items on the table. A vairety of rings are displayed neatly across the length of the surface. [color=gray]\"Go on, take a look!\"[/color]. The woman behind the counter steps into the light as she approaches you. She's unusually tall, towering over you. Her hair falls forward and it looks almost as if the color is slowly shifting between different shades of yellow. Maybe it's just the lantern light. She reaches out a hand that appears to be encrusted with jewels to gesture at the display [color=gray]\"Any designs catch your eye? My rings are special: [wave amp=10 freq=-5]you will certainly find true love if you buy one[/wave]!\"[/color] You know a promise like that is impossible, but glancing at the unusual merchant again makes you start to wonder: could she really do that? You contemplate whether you should buy a [color=maroon]RING[/color] or continue to look around the [color=yellow]ALLEY[/color]. "
+trade_success_message = "The merchant smiles expectantly as you reach up and grip a fistfull of your hair. You rip it out and are blinded by the pain for a moment. She almost snatches the hair from your hand before you regain your vision. [color=gray]\"Yes! [wave amp=10 freq=-5]Wonderful[/wave]!\"[/color] She picks up the ring ou picked out and mutters something inaudible. She then takes you hand and pressed the ring gently into your palm. Your tear-filled eyes meet her glowing emerald ones and her smile becomes unnervingly wide. [color=gray]\"Thank you for your patronage! This [color=maroon]RING[/color] will guarantee that you will stumble upon true love as soon as you leave this market.\"[/color] You're not sure if you belive her, but the damage has already been done.
 
-[node name="Teeth" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+You have gained a [color=maroon]RING[/color] and the promise of [color=maroon]TRUE LOVE[/color] after you leave the market."
+trade_failure_message = "She laughs at you. [color=gray]\"You think I would want that? I'm more interested in something that could symbolize a strong BOND with someone. [wave amp=10 freq=-5]That's what true love is[/wave]!\"[/color]"
+
+[node name="SatchelShop" parent="LocationManager" instance=ExtResource("3_oq0xa")]
 offset_left = 2523.0
 offset_top = -1754.0
 offset_right = 2923.0
 offset_bottom = -1246.0
-location_id = "TEETH"
-location_name = "Stand"
-location_description = ""
+location_id = "SATCHEL_STALL"
+location_name = "Satchel Stand"
+location_description = "You approach a stand filled with what appear to be all sorts of bags and briefcases. As you walk up to the table, glass crunches underneat your shoes. You look down and see a pile of broken glass bottles. The man behind the counter jolts awake and squints at you through his sleepiness. After a pause he starts speaking in what you assume is his best salesman voice. [color=gray]\"You look like someone who would enjoy having your dream career. I mean, doesn't everyone?\"[/color] He laughs unconvincingly. [color=gray]\"Anyway, if you buy a [color=maroon]BRIEFCASE[/color] from me, I can ensure that you will have your dream job and a successful career after you walk out of this market. Take it or [color=yellow]LEAVE[/color] it.\"[/color] He slaps the table and picks up a glass bottle from underneath, taking a sip while awaiting your response."
+trade_success_message = "You reach into your mouth and grip one of your front teeth. The man looks at you expectantly and leans forward, clearly interested in what you're offering. You pull. A sharp pain shoots through you and you drop the newly-pulled tooth onto the table in front of the man. He leans back, looking mildly disappointed. Before you can ask why, the rest of your teeth start spilling out onto the table like a waterfall of marbles. It seems almost endless in the moment. [color=gray][shake rate=5 level=10]\"Ha! Perfect! That's what I'm talking about!\"[/shake][/color] He rumbles happily as he takes a quick swig of his drink before scooping your teeth off of the table. He rummages under the table for a moment and then pushes a beautiful brown leather [color=maroon]BRIEFCASE[/color] in front of you. He grabs your hand and shakes it firmly, gripping a little too tight. [color=gray]\"Pleasure doing business with you! [shake rate=5 level=10]HA HA HA[/shake]\"[/color]"
+trade_failure_message = "\"Come on! Do you think a fine buisnessman like me would want that? Give me soemthing with a little more BITE to it!\""
+
+[node name="End" parent="LocationManager" instance=ExtResource("3_oq0xa")]
+offset_left = 160.0
+offset_top = -2018.0
+offset_right = 560.0
+offset_bottom = -1818.0
+location_id = "END"
+location_name = "Road Home"
+location_description = "You leave the market. Are you happy with the choices you made there?"
+trade_success_message = null
+trade_failure_message = null
 
 [node name="Background" type="PanelContainer" parent="."]
 layout_mode = 1

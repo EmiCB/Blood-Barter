@@ -69,7 +69,22 @@ func trade(target: String) -> String:
 	# Reject command if no item provided
 	if target.is_empty(): 
 		return "You offer nothing."
+	
+	# Check if merchant wants that item
+	if (current_location.requested_item_name.is_empty()):
+		return "There are no trade offers here."
 		
+	if (!(target.to_upper() == current_location.requested_item_name.to_upper())):
+		return current_location.trade_failure_message
+	
+	for part in player.body:
+		if target.to_upper() == part.item_name.to_upper():
+			player.remove_from_body(part)
+			current_location.add_item_to_location(part)
+			player.add_item(current_location.items[0])
+			current_location.remove_item_from_location(current_location.items[0])
+			return current_location.trade_success_message
+	
 	return "You can't trade that."
 
 
