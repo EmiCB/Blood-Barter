@@ -26,8 +26,8 @@ func process_command(input: String) -> String:
 	match command:
 		"help":
 			return help()
-		"trade":
-			return trade(target)
+		"offer":
+			return offer(target)
 		"reflect":
 			return reflect()
 		"go":
@@ -41,7 +41,7 @@ func help():
 		"Actions you can take:",
 		" > reflect",
 		" > go [location]",
-		" > trade [item]"
+		" > offer [item]"
 	]))
 
 
@@ -65,7 +65,7 @@ func go(target: String) -> String:
 		return "You're not sure how to get to %s." %target.to_upper()
 
 
-func trade(target: String) -> String:
+func offer(target: String) -> String:
 	# Reject command if no item provided
 	if target.is_empty(): 
 		return "You offer nothing."

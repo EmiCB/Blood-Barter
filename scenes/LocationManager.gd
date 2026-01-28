@@ -8,6 +8,7 @@ func _ready() -> void:
 	
 	# Market
 	$Market.create_pathway_to_location($FishStall)
+	$Market.create_pathway_to_location($End)
 	
 	# Fish Stall
 	$FishStall.create_pathway_to_location($Crowd)
@@ -22,6 +23,7 @@ func _ready() -> void:
 	# Alley
 	$Alley.create_pathway_to_location($RingShop, "look")
 	$Alley.create_pathway_to_location($SatchelShop)
+	$Market.create_pathway_to_location($End)
 
 	# Ring Shop
 	var ring = Item.new()

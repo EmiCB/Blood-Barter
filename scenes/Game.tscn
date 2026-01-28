@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byyjnqby2n268" path="res://prefabs/Location.tscn" id="3_oq0xa"]
 [ext_resource type="FontFile" uid="uid://dlnxcl8ul0xab" path="res://fonts/reddit_mono/RedditMono-Bold.ttf" id="3_xhkkt"]
 [ext_resource type="Script" path="res://UserInput.gd" id="4_waay6"]
-[ext_resource type="AudioStream" uid="uid://brwubdvvupxhm" path="res://audio/507457__razorrekker__crowd-ambience.wav" id="8_7dm1q"]
+[ext_resource type="AudioStream" uid="uid://dqrc213nnkher" path="res://audio/Jeremy Blake - Cosmic Horror Drones and Melodies - Behind the Mirror.wav" id="8_glhjd"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_abdq6"]
 
@@ -53,7 +53,10 @@ offset_right = 560.0
 offset_bottom = -1818.0
 location_id = "START"
 location_name = "Main Menu"
-location_description = "Ready to play? Type 'go market' to begin and 'help' to see the list of availible commands."
+location_description = "Welcome to [color=red]BLOOD BARTER[/color]
+Ready to play? Type 'go market' to begin and 'help' to see the list of availible commands.
+
+The background music is Behind the Mirror from Jeremy Blake's Cosmic Horror Drones and Melodies pack!"
 trade_success_message = null
 trade_failure_message = null
 
@@ -124,8 +127,8 @@ offset_right = 2919.0
 offset_bottom = -1784.0
 location_id = "RING_STALL"
 location_name = "Ring Shop"
-location_description = "You approach the merchant and peer over at the items on the table. A vairety of rings are displayed neatly across the length of the surface. [color=gray]\"Go on, take a look!\"[/color]. The woman behind the counter steps into the light as she approaches you. She's unusually tall, towering over you. Her hair falls forward and it looks almost as if the color is slowly shifting between different shades of yellow. Maybe it's just the lantern light. She reaches out a hand that appears to be encrusted with jewels to gesture at the display [color=gray]\"Any designs catch your eye? My rings are special: [wave amp=10 freq=-5]you will certainly find true love if you buy one[/wave]!\"[/color] You know a promise like that is impossible, but glancing at the unusual merchant again makes you start to wonder: could she really do that? You contemplate whether you should buy a [color=maroon]RING[/color] or continue to look around the [color=yellow]ALLEY[/color]. "
-trade_success_message = "The merchant smiles expectantly as you reach up and grip a fistfull of your hair. You rip it out and are blinded by the pain for a moment. She almost snatches the hair from your hand before you regain your vision. [color=gray]\"Yes! [wave amp=10 freq=-5]Wonderful[/wave]!\"[/color] She picks up the ring ou picked out and mutters something inaudible. She then takes you hand and pressed the ring gently into your palm. Your tear-filled eyes meet her glowing emerald ones and her smile becomes unnervingly wide. [color=gray]\"Thank you for your patronage! This [color=maroon]RING[/color] will guarantee that you will stumble upon true love as soon as you leave this market.\"[/color] You're not sure if you belive her, but the damage has already been done.
+location_description = "You approach the merchant and peer over at the items on the table. A variety of rings are displayed neatly across the length of the surface. [color=gray]\"Go on, take a look!\"[/color]. The woman behind the counter steps into the light as she approaches you. She's unusually tall, towering over you. Her hair falls forward and it looks almost as if the color is slowly shifting between different shades of yellow. Maybe it's just the lantern light. She reaches out a hand that appears to be encrusted with jewels to gesture at the display [color=gray]\"Any designs catch your eye? My rings are special: [wave amp=10 freq=-5]you will certainly find true love if you buy one[/wave]!\"[/color] You know a promise like that is impossible, but glancing at the unusual merchant again makes you start to wonder: could she really do that? You contemplate whether you should buy a [color=maroon]RING[/color] or continue to look around the [color=yellow]ALLEY[/color]. "
+trade_success_message = "The merchant smiles expectantly as you reach up and grip a fistfull of your hair. You rip it out and are blinded by the pain for a moment. She almost snatches the hair from your hand before you regain your vision. [color=gray]\"Yes! [wave amp=10 freq=-5]Wonderful[/wave]!\"[/color] She picks up the ring you picked out and mutters something inaudible. She then takes your hand and presses the ring gently into your palm. Your tear-filled eyes meet her glowing emerald ones and her smile becomes unnervingly wide. [color=gray]\"Thank you for your patronage! This [color=maroon]RING[/color] will guarantee that you will stumble upon true love as soon as you leave this market.\"[/color] You're not sure if you believe her, but the damage has already been done.
 
 You have gained a [color=maroon]RING[/color] and the promise of [color=maroon]TRUE LOVE[/color] after you leave the market."
 trade_failure_message = "She laughs at you. [color=gray]\"You think I would want that? I'm more interested in something that could symbolize a strong BOND with someone. [wave amp=10 freq=-5]That's what true love is[/wave]!\"[/color]"
@@ -137,15 +140,17 @@ offset_right = 2923.0
 offset_bottom = -1246.0
 location_id = "SATCHEL_STALL"
 location_name = "Satchel Stand"
-location_description = "You approach a stand filled with what appear to be all sorts of bags and briefcases. As you walk up to the table, glass crunches underneat your shoes. You look down and see a pile of broken glass bottles. The man behind the counter jolts awake and squints at you through his sleepiness. After a pause he starts speaking in what you assume is his best salesman voice. [color=gray]\"You look like someone who would enjoy having your dream career. I mean, doesn't everyone?\"[/color] He laughs unconvincingly. [color=gray]\"Anyway, if you buy a [color=maroon]BRIEFCASE[/color] from me, I can ensure that you will have your dream job and a successful career after you walk out of this market. Take it or [color=yellow]LEAVE[/color] it.\"[/color] He slaps the table and picks up a glass bottle from underneath, taking a sip while awaiting your response."
-trade_success_message = "You reach into your mouth and grip one of your front teeth. The man looks at you expectantly and leans forward, clearly interested in what you're offering. You pull. A sharp pain shoots through you and you drop the newly-pulled tooth onto the table in front of the man. He leans back, looking mildly disappointed. Before you can ask why, the rest of your teeth start spilling out onto the table like a waterfall of marbles. It seems almost endless in the moment. [color=gray][shake rate=5 level=10]\"Ha! Perfect! That's what I'm talking about!\"[/shake][/color] He rumbles happily as he takes a quick swig of his drink before scooping your teeth off of the table. He rummages under the table for a moment and then pushes a beautiful brown leather [color=maroon]BRIEFCASE[/color] in front of you. He grabs your hand and shakes it firmly, gripping a little too tight. [color=gray]\"Pleasure doing business with you! [shake rate=5 level=10]HA HA HA[/shake]\"[/color]"
-trade_failure_message = "\"Come on! Do you think a fine buisnessman like me would want that? Give me soemthing with a little more BITE to it!\""
+location_description = "You approach a stand filled with what appear to be all sorts of bags and briefcases. As you walk up to the table, glass crunches underneath your shoes. You look down and see a pile of broken glass bottles. The man behind the counter jolts awake and squints at you through his sleepiness. After a pause he starts speaking in what you assume is his best salesman voice. [color=gray]\"You look like someone who would enjoy having your dream career. I mean, doesn't everyone?\"[/color] He laughs unconvincingly. [color=gray]\"Anyway, if you buy a [color=maroon]BRIEFCASE[/color] from me, I can ensure that you will have your dream job and a successful career after you walk out of this market. Take it or [color=yellow]LEAVE[/color] it.\"[/color] He slaps the table and picks up a glass bottle from underneath, taking a sip while awaiting your response."
+trade_success_message = "You reach into your mouth and grip one of your front teeth. The man looks at you expectantly and leans forward, clearly interested in what you're offering. You pull. A sharp pain shoots through you and you drop the newly-pulled tooth onto the table in front of the man. He leans back, looking mildly disappointed. Before you can ask why, the rest of your teeth start spilling out onto the table like a waterfall of marbles. It seems almost endless in the moment. [color=gray][shake rate=5 level=10]\"Ha! Perfect! That's what I'm talking about!\"[/shake][/color] He rumbles happily as he takes a quick swig of his drink before scooping your teeth off of the table. He rummages under the table for a moment and then pushes a beautiful brown leather [color=maroon]BRIEFCASE[/color] in front of you. He grabs your hand and shakes it firmly, gripping a little too tight. [color=gray]\"Pleasure doing business with you! [shake rate=5 level=10]HA HA HA[/shake]\"[/color]
+
+You have gained a well-crafted [color=maroon]BRIEFCASE[/color] and a promise of a [color=maroon]PERFECT CAREER[/color] in the near future."
+trade_failure_message = "[color=gray]\"Come on! Do you think a fine buisnessman like me would want that? Give me something with a little more BITE to it!\"[/color]"
 
 [node name="End" parent="LocationManager" instance=ExtResource("3_oq0xa")]
-offset_left = 160.0
-offset_top = -2018.0
-offset_right = 560.0
-offset_bottom = -1818.0
+offset_left = 166.0
+offset_top = -1694.0
+offset_right = 566.0
+offset_bottom = -1494.0
 location_id = "END"
 location_name = "Road Home"
 location_description = "You leave the market. Are you happy with the choices you made there?"
@@ -207,8 +212,9 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_7thkj")
 max_length = 48
 script = ExtResource("4_waay6")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("8_7dm1q")
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_glhjd")
+volume_db = -35.0
 autoplay = true
 
 [connection signal="text_submitted" from="Background/MarginContainer/Rows/InputArea/HBoxContainer/UserInput" to="." method="_on_user_input_text_submitted"]

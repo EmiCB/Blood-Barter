@@ -21,7 +21,7 @@ func get_inventory_list() -> String:
 	for item in inventory:
 		item_string += item.item_name + "  "
 	
-	return "You have: " + item_string
+	return "You have: [color=maroon]" + item_string + "[/color]"
 
 
 func add_to_body(item: Item):
@@ -40,7 +40,7 @@ func get_body_list() -> String:
 	for item in body:
 		item_string += item.item_name + "  "
 	
-	return "Your reflection shows: " + item_string
+	return "Your reflection shows: [color=maroon]" + item_string + "[/color]"
 
 
 func initialize_body():
